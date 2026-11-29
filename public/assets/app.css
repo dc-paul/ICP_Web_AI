@@ -126,9 +126,6 @@ h2{font-size:var(--fs-h2);max-width:32ch}
 .news .item.feature h3{font-size:clamp(24px,2.6vw,30px);line-height:1.2}
 .news .item.feature p{max-width:72ch}
 .news p{font-size:var(--fs-body);color:var(--ink)}
-.news .item:not(.feature):not(:has(.date))::before{content:"";display:block;height:26px}
-@media(max-width:960px){.news .item:not(.feature):not(:has(.date))::before{display:none}}
-.news .date{display:block;line-height:18px;font-family:var(--grotesk);font-weight:600;font-size:var(--fs-label);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
 
 /* contact + footer */
 .contact h2{margin-bottom:18px}
