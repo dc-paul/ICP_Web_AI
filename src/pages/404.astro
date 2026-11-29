@@ -1,0 +1,23 @@
+---
+import Base from "../layouts/Base.astro";
+// Served by Juno with status 404 for unknown paths (dist/404.html).
+---
+
+<Base
+  lang="en"
+  title="Page not found — Allusion"
+  description="Page not found."
+  path="/404.html"
+  notFound
+>
+  <section class="nf">
+    <div class="wrap">
+      <span class="eyebrow">404</span>
+      <ul>
+        <li lang="en"><span class="t">Page not found.</span><a href="/">Home →</a></li>
+        <li lang="nl"><span class="t">Pagina niet gevonden.</span><a href="/nl/">Naar de homepagina →</a></li>
+        <li lang="fr"><span class="t">Page introuvable.</span><a href="/fr/">Retour à l'accueil →</a></li>
+      </ul>
+    </div>
+  </section>
+</Base>

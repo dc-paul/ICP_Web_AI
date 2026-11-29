@@ -9,9 +9,10 @@ interface Props {
   title: string;
   description: string;
   path: string; // canonical path for this page, e.g. "/", "/nl/", "/fr/"
+  notFound?: boolean; // 404 page: noindex, no canonical, nav anchors point to the home page
 }
 
-const { lang, title, description, path } = Astro.props;
+const { lang, title, description, path, notFound = false } = Astro.props;
 
 const nav = {
   en: { infra: "Infrastructure", ventures: "Ventures", beyond: "Beyond ventures", community: "Community", hub: "Hub", news: "News", contact: "Contact" },
@@ -20,6 +21,7 @@ const nav = {
 }[lang];
 
 const home = { en: "/", nl: "/nl/", fr: "/fr/" };
+const anchor = notFound ? home[lang] : "";
 
 const footerLead = {
   en: "© 2026 Allusion BV · BE 0689.780.361 · Ghent, Belgium · ",
@@ -49,7 +51,7 @@ const ogAlt = { en: ["nl_BE", "fr_BE"], nl: ["en_GB", "fr_BE"], fr: ["en_GB", "n
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {notFound ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="alternate" hreflang="en" href="https://www.allusion.be/" />
     <link rel="alternate" hreflang="nl" href="https://www.allusion.be/nl/" />
     <link rel="alternate" hreflang="fr" href="https://www.allusion.be/fr/" />
@@ -89,13 +91,13 @@ const ogAlt = { en: ["nl_BE", "fr_BE"], nl: ["en_GB", "fr_BE"], fr: ["en_GB", "n
           <input type="checkbox" id="navtoggle" class="navtoggle" aria-label="Open menu" />
           <label for="navtoggle" class="hamburger" aria-hidden="true"><span></span><span></span><span></span></label>
           <div class="links">
-            <a href="#infra">{nav.infra}</a>
-            <a href="#ventures">{nav.ventures}</a>
-            <a href="#beyond">{nav.beyond}</a>
-            <a href="#icpbe">{nav.community}</a>
-            <a href="#hub">{nav.hub}</a>
-            <a href="#news">{nav.news}</a>
-            <a href="#contact">{nav.contact}</a>
+            <a href={`${anchor}#infra`}>{nav.infra}</a>
+            <a href={`${anchor}#ventures`}>{nav.ventures}</a>
+            <a href={`${anchor}#beyond`}>{nav.beyond}</a>
+            <a href={`${anchor}#icpbe`}>{nav.community}</a>
+            <a href={`${anchor}#hub`}>{nav.hub}</a>
+            <a href={`${anchor}#news`}>{nav.news}</a>
+            <a href={`${anchor}#contact`}>{nav.contact}</a>
             <span class="lang">
               <a class={lang === "en" ? "on" : undefined} href="/">EN</a>
               <a class={lang === "nl" ? "on" : undefined} href="/nl/">NL</a>
