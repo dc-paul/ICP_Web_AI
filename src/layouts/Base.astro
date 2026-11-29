@@ -14,17 +14,17 @@ interface Props {
 const { lang, title, description, path } = Astro.props;
 
 const nav = {
-  en: { infra: "Infrastructure", ventures: "Ventures", hub: "Hub", news: "News", contact: "Contact" },
-  nl: { infra: "Infrastructuur", ventures: "Ventures", hub: "Hub", news: "Nieuws", contact: "Contact" },
-  fr: { infra: "Infrastructure", ventures: "Ventures", hub: "Hub", news: "Actualités", contact: "Contact" },
+  en: { infra: "Infrastructure", ventures: "Ventures", beyond: "Beyond ventures", community: "Community", hub: "Hub", news: "News", contact: "Contact" },
+  nl: { infra: "Infrastructuur", ventures: "Ventures", beyond: "Meer dan ventures", community: "Community", hub: "Hub", news: "Nieuws", contact: "Contact" },
+  fr: { infra: "Infrastructure", ventures: "Ventures", beyond: "Au-delà des ventures", community: "Communauté", hub: "Hub", news: "Actualités", contact: "Contact" },
 }[lang];
 
 const home = { en: "/", nl: "/nl/", fr: "/fr/" };
 
 const footerLead = {
-  en: "© 2026 Allusion BV · Ghent, Belgium · ",
-  nl: "© 2026 Allusion BV · Gent, België · ",
-  fr: "© 2026 Allusion BV · Gand, Belgique · ",
+  en: "© 2026 Allusion BV · BE 0689.780.361 · Ghent, Belgium · ",
+  nl: "© 2026 Allusion BV · BE 0689.780.361 · Gent, België · ",
+  fr: "© 2026 Allusion BV · BE 0689.780.361 · Gand, Belgique · ",
 }[lang];
 
 const hosting = {
@@ -37,6 +37,9 @@ const icpLabel = "Internet Computer (ICP)";
 const junoLink = "Juno";
 
 const canonical = `https://allusion.be${path}`;
+const ogImage = `https://allusion.be/assets/og/allusion-og-${lang}.png`;
+const ogLocale = { en: "en_GB", nl: "nl_BE", fr: "fr_BE" }[lang];
+const ogAlt = { en: ["nl_BE", "fr_BE"], nl: ["en_GB", "fr_BE"], fr: ["en_GB", "nl_BE"] }[lang];
 ---
 
 <!doctype html>
@@ -58,11 +61,22 @@ const canonical = `https://allusion.be${path}`;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content="https://allusion.be/assets/facade.png" />
+    <meta property="og:site_name" content="Allusion" />
+    <meta property="og:locale" content={ogLocale} />
+    {ogAlt.map((l) => <meta property="og:locale:alternate" content={l} />)}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="theme-color" content="#1F3539" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&family=Hanken+Grotesk:wght@500;600&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/assets/app.css" />
@@ -71,12 +85,14 @@ const canonical = `https://allusion.be${path}`;
     <header>
       <div class="wrap">
         <nav>
-          <a class="brand" href={home[lang]} aria-label="Allusion"><img class="brandlogo" src="/assets/allusion-bone.png" alt="Allusion" /></a>
+          <a class="brand" href={home[lang]} aria-label="Allusion"><img class="brandlogo" src="/assets/allusion-nav-bone.png" width="150" height="30" alt="Allusion" /></a>
           <input type="checkbox" id="navtoggle" class="navtoggle" aria-label="Open menu" />
           <label for="navtoggle" class="hamburger" aria-hidden="true"><span></span><span></span><span></span></label>
           <div class="links">
             <a href="#infra">{nav.infra}</a>
             <a href="#ventures">{nav.ventures}</a>
+            <a href="#beyond">{nav.beyond}</a>
+            <a href="#icpbe">{nav.community}</a>
             <a href="#hub">{nav.hub}</a>
             <a href="#news">{nav.news}</a>
             <a href="#contact">{nav.contact}</a>
@@ -109,6 +125,13 @@ const canonical = `https://allusion.be${path}`;
       document.querySelectorAll(".logoimg").forEach(function (i) {
         i.addEventListener("error", function () {
           i.style.display = "none";
+        });
+      });
+      // close the mobile menu after choosing a section
+      document.querySelectorAll("nav .links a[href^='#']").forEach(function (a) {
+        a.addEventListener("click", function () {
+          var t = document.getElementById("navtoggle");
+          if (t) t.checked = false;
         });
       });
     </script>
